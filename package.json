@@ -1,0 +1,71 @@
+{
+  "name": "chemistry-ai-lesson-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chemistry AI Lesson Planner - By Hồng Thủy Đặng - THPT Nguyễn Du",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run prisma:generate && electron-vite build",
+    "dist": "npm run build && electron-builder",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "docx": "^9.1.1",
+    "electron-store": "^10.0.0",
+    "express": "^4.21.1",
+    "mammoth": "^1.8.0",
+    "multer": "^1.4.5-lts.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "zod": "^3.23.8",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "@types/cors": "^2.8.17"
+  },
+  "build": {
+    "appId": "vn.edu.nguyendu.chemistry-ai-lesson-planner",
+    "productName": "Chemistry AI Lesson Planner",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "prisma/**/*",
+      "storage/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "apps/desktop/builder/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Chemistry AI Lesson Planner"
+    }
+  }
+}
