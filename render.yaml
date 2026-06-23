@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: chemistry-ai-lesson-planner
+    env: node
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run build:web
+    startCommand: npm run start:web
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000
